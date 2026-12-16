@@ -68,7 +68,7 @@ listSlideShow.forEach((slideshow) => {
     flagTranEase = true;
   }
 
-  startAutoplay();
+  // startAutoplay();
 
   function increaseCount() {
     if (flagQuickClick) return;
@@ -101,6 +101,7 @@ listSlideShow.forEach((slideshow) => {
     inner.style.transition = flagTranEase ? `ease ${duration}s` : "none";
 
     if (!flagTranEase) {
+      console.log("Hi");
       inner.style.translate = `-${100 * count}%`;
     }
 
@@ -113,9 +114,6 @@ listSlideShow.forEach((slideshow) => {
     if (flagQuickClick) return;
     if (e.target === btnNext || e.target === btnPre) {
       handleClickSlideShow();
-      handleCaseCount();
-      handlePaginationActive();
-      paginationItems[count - 1].classList.add("active");
     } else {
       return;
     }
